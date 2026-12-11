@@ -1,289 +1,320 @@
-/* FOOD GENIE Menu Page
- * Restaurant listings with search, category filters
- * Uses food data from data/food.js
- */
+import { useState, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { Search, LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react'
+import { categories } from '../data/food'
+import { useStore } from '../context/StoreContext'
+import DishCard from '../components/DishCard'
 
-import { useState } from 'react'
-import { useCart } from '../context/CartContext'
-import { categories, foodItems } from '../data/food'
-import { Search } from 'lucide-react'
+const PRICE_RANGES = [
+  { id: 'all', label: 'All Prices' },
+  { id: 'under-150', label: 'Under ₹150' },
+  { id: '150-300', label: '₹150 – ₹300' },
+  { id: 'above-300', label: 'Above ₹300' },
+]
+
+const DIET_OPTIONS = [
+  { id: 'all', label: 'All' },
+  { id: 'veg', label: 'Veg Only' },
+  { id: 'nonveg', label: 'Non-Veg' },
+]
 
 export default function Menu() {
-  const { cart, addItem, updateQuantity, removeItem } = useCart()
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { dishes } = useStore()
+
+  const selectedCategory = searchParams.get('category') || 'all'
+  const searchQuery = searchParams.get('q') || ''
+
+  const [dietFilter, setDietFilter] = useState('all')
+  const [priceFilter, setPriceFilter] = useState('all')
+  const [sortBy, setSortBy] = useState('recommended')
   const [viewMode, setViewMode] = useState('grid')
 
-  // Filter food items based on search and category
-  const filteredItems = foodItems.filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.restaurant.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory
-    return matchesSearch && matchesCategory
-  })
+  const handleSearchChange = (value) => {
+    const next = new URLSearchParams(searchParams)
+    if (value) next.set('q', value)
+    else next.delete('q')
+    setSearchParams(next, { replace: true })
+  }
 
-  // Group filtered items by restaurant
-  const itemsByRestaurant = filteredItems.reduce((acc, item) => {
-    if (!acc[item.restaurant]) {
-      acc[item.restaurant] = []
+  const handleCategoryChange = (catId) => {
+    const next = new URLSearchParams(searchParams)
+    if (catId === 'all') next.delete('category')
+    else next.set('category', catId)
+    setSearchParams(next, { replace: true })
+  }
+
+  const resetFilters = () => {
+    setDietFilter('all')
+    setPriceFilter('all')
+    setSortBy('recommended')
+    setSearchParams({}, { replace: true })
+  }
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    const filtered = dishes.filter((item) => {
+      const matchesSearch =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.restaurant.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q)
+
+      const matchesCategory =
+        selectedCategory === 'all' || item.category === selectedCategory
+
+      const matchesDiet =
+        dietFilter === 'all' ||
+        (dietFilter === 'veg' && item.isVeg) ||
+        (dietFilter === 'nonveg' && !item.isVeg)
+
+      const price = Number(item.price)
+      const matchesPrice =
+        priceFilter === 'all' ||
+        (priceFilter === 'under-150' && price < 150) ||
+        (priceFilter === '150-300' && price >= 150 && price <= 300) ||
+        (priceFilter === 'above-300' && price > 300)
+
+      return matchesSearch && matchesCategory && matchesDiet && matchesPrice
+    })
+
+    if (sortBy === 'price-asc') {
+      return [...filtered].sort((a, b) => a.price - b.price)
     }
-    acc[item.restaurant].push(item)
-    return acc
-  }, {})
+    if (sortBy === 'price-desc') {
+      return [...filtered].sort((a, b) => b.price - a.price)
+    }
+    if (sortBy === 'rating') {
+      return [...filtered].sort((a, b) => (b.rating || 0) - (a.rating || 0))
+    }
+    return [...filtered].sort((a, b) => Number(b.isBestseller) - Number(a.isBestseller))
+  }, [dishes, searchQuery, selectedCategory, dietFilter, priceFilter, sortBy])
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedCategory !== 'all' ||
+    dietFilter !== 'all' ||
+    priceFilter !== 'all'
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] font-body">
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="mb-12">
-            <h1 className="text-5xl md:text-7xl font-bold text-[var(--fg)] mb-4">
-              <span className="italic text-[var(--accent)]">Midnight</span> Menu
+    <div className="min-h-screen bg-[var(--bg)] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-light)] mb-2">
+              Midnight Kitchen Catalog
+            </p>
+            <h1 className="font-display font-bold text-4xl md:text-5xl text-[var(--fg)]">
+              Explore Menu
             </h1>
-            <p className="text-[var(--muted)] max-w-2xl text-lg">
-              Curated selections from the city's finest kitchens. Each dish tells a story.
+            <p className="text-[var(--muted)] mt-2 max-w-2xl">
+              Discover tandoor grills, royal biryanis, street chaat, and desserts across all partner kitchens.
             </p>
           </div>
 
-          {/* Search and Filters */}
-          <div className="mb-12">
-            {/* Search */}
-            <div className="relative w-full md:w-96 mb-6">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" size={20} />
-              <input
-                type="text"
-                placeholder="Search dishes, restaurants, cuisines..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-[var(--bg)] border border-[var(--border)] rounded-[var(--radius-md)] text-[var(--fg)] placeholder-[var(--muted)] focus:border-[var(--accent)] focus:outline-none transition-colors text-lg"
-              />
-            </div>
+          {/* Search Bar */}
+          <div className="relative w-full md:w-96">
+            <Search
+              size={18}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+              aria-hidden="true"
+            />
+            <label htmlFor="menu-search" className="sr-only">
+              Search dishes or restaurants
+            </label>
+            <input
+              id="menu-search"
+              type="text"
+              placeholder="Search dishes, curries, kitchens..."
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              className="w-full pl-11 pr-10 py-3 rounded-full bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--fg)] placeholder-[var(--muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => handleSearchChange('')}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
+                aria-label="Clear search"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
 
-            {/* Category Filters */}
-            <div className="flex flex-wrap gap-3" role="tablist" aria-label="Food categories">
-              {categories.map((category) => (
+        {/* Category Filter Tabs */}
+        <div
+          className="flex flex-wrap gap-2.5 mb-6"
+          role="tablist"
+          aria-label="Food categories"
+        >
+          {categories.map((category) => {
+            const active = selectedCategory === category.id
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleCategoryChange(category.id)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[var(--accent)] text-[#0c0b0a] font-semibold'
+                    : 'bg-[var(--card)] text-[var(--muted)] border border-[var(--border)] hover:text-[var(--fg)] hover:border-[var(--border-strong)]'
+                }`}
+              >
+                {category.name}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Secondary Filter Bar: Veg/Non-Veg + Price + Sort + View Toggle */}
+        <div className="p-4 rounded-2xl bg-[var(--bg-warm)] border border-[var(--border)] mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            {/* Veg / Non-Veg */}
+            <div className="flex items-center gap-1.5 bg-[var(--card)] p-1 rounded-full border border-[var(--border)]">
+              {DIET_OPTIONS.map((option) => (
                 <button
-                  key={category.id}
-                  onClick={() => setSelectedCategory(category.id)}
-                  role="tab"
-                  aria-selected={selectedCategory === category.id}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    selectedCategory === category.id
-                      ? 'bg-[var(--accent)] text-[var(--bg)]'
-                      : 'bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--accent)] border border-[var(--border)]'
+                  key={option.id}
+                  type="button"
+                  onClick={() => setDietFilter(option.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    dietFilter === option.id
+                      ? 'bg-[var(--accent)] text-[#0c0b0a]'
+                      : 'text-[var(--muted)] hover:text-[var(--fg)]'
                   }`}
                 >
-                  {category.icon} {category.name}
+                  {option.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Price Range Pills */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 text-xs text-[var(--muted)] mr-1">
+                <SlidersHorizontal size={13} aria-hidden="true" />
+                Price:
+              </span>
+              {PRICE_RANGES.map((range) => (
+                <button
+                  key={range.id}
+                  type="button"
+                  onClick={() => setPriceFilter(range.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                    priceFilter === range.id
+                      ? 'bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent-light)]'
+                      : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]'
+                  }`}
+                >
+                  {range.label}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* View Toggle */}
-          <div className="flex justify-end mb-8">
-            <div className="flex bg-[var(--card)] rounded-[var(--radius-md)] p-1 border border-[var(--border)]">
+          <div className="flex items-center justify-between sm:justify-end gap-3">
+            {/* Sort Select */}
+            <div className="flex items-center gap-2">
+              <label htmlFor="sort-dishes" className="text-xs text-[var(--muted)]">
+                Sort:
+              </label>
+              <select
+                id="sort-dishes"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--fg)] focus:border-[var(--accent)] focus:outline-none"
+              >
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+
+            {/* View Mode Toggle */}
+            <div className="flex bg-[var(--card)] rounded-lg p-1 border border-[var(--border)]">
               <button
+                type="button"
                 onClick={() => setViewMode('grid')}
-                className={`px-3 py-1.5 rounded-[var(--radius-sm)] text-sm transition-all ${
+                className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-[var(--accent)] text-[var(--bg)]'
+                    ? 'bg-[var(--accent)] text-[#0c0b0a]'
                     : 'text-[var(--muted)] hover:text-[var(--fg)]'
                 }`}
                 aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
               >
-                <div className="w-5 h-5" style={{backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\'%3E%3Crect x=\'3\' y=\'3\' width=\'7\' height=\'7\' rx=\'1\'/%3E%3Crect x=\'14\' y=\'3\' width=\'7\' height=\'7\' rx=\'1\'/%3E%3Crect x=\'3\' y=\'14\' width=\'7\' height=\'7\' rx=\'1\'/%3E%3Crect x=\'14\' y=\'14\' width=\'7\' height=\'7\' rx=\'1\'/%3E%3C/svg%3E")'}} />
+                <LayoutGrid size={16} aria-hidden="true" />
               </button>
               <button
+                type="button"
                 onClick={() => setViewMode('list')}
-                className={`px-3 py-1.5 rounded-[var(--radius-sm)] text-sm transition-all ${
+                className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                   viewMode === 'list'
-                    ? 'bg-[var(--accent)] text-[var(--bg)]'
+                    ? 'bg-[var(--accent)] text-[#0c0b0a]'
                     : 'text-[var(--muted)] hover:text-[var(--fg)]'
                 }`}
                 aria-label="List view"
+                aria-pressed={viewMode === 'list'}
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="4" y1="6" x2="20" y2="6" />
-                  <line x1="4" y1="12" x2="20" y2="12" />
-                  <line x1="4" y1="18" x2="20" y2="18" />
-                </svg>
+                <List size={16} aria-hidden="true" />
               </button>
             </div>
           </div>
-
-          {/* Results count */}
-          <div className="mb-6 text-[var(--muted)]">
-            <p>{filteredItems.length} dish{filteredItems.length !== 1 ? 'es' : ''} found</p>
-          </div>
-
-          {/* Food Items by Restaurant */}
-          <div className="space-y-12">
-            {Object.entries(itemsByRestaurant).map(([restaurantName, items]) => (
-              <div key={restaurantName}>
-                <h2 className="text-2xl font-bold text-[var(--fg)] mb-6 flex items-center gap-3">
-                  <span className="w-1 h-8 bg-[var(--accent)] rounded-full" />
-                  {restaurantName}
-                  <span className="text-sm font-normal text-[var(--muted)]">({items.length} items)</span>
-                </h2>
-
-                <div className={`grid gap-6 ${viewMode === 'grid' ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' : 'grid-cols-1'}`}>
-                  {items.map((item) => (
-                    <FoodItemCard
-                      key={item.id}
-                      item={item}
-                      viewMode={viewMode}
-                      cart={cart}
-                      addItem={addItem}
-                      removeItem={removeItem}
-                      updateQuantity={updateQuantity}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-
-            {filteredItems.length === 0 && (
-              <div className="text-center py-16 text-[var(--muted)]">
-                <p className="text-xl">No dishes found matching your search</p>
-                <p className="mt-2">Try adjusting your filters or search terms</p>
-              </div>
-            )}
-          </div>
         </div>
-      </section>
-    </main>
-  )
-}
 
-function FoodItemCard({ item, viewMode, cart, addItem, removeItem, updateQuantity }) {
-  const inCart = cart.find(c => c.id === item.id)?.quantity || 0
-  const categoryLabels = {
-    all: 'All',
-    appetizers: 'Appetizers',
-    mains: 'Main Courses',
-    desserts: 'Desserts',
-    drinks: 'Drinks',
-  }
-
-  if (viewMode === 'list') {
-    return (
-      <div className="group flex gap-6 p-4 bg-[var(--card)] rounded-[var(--radius-lg)] border border-[var(--border)] transition-all hover:border-[var(--accent)] hover:shadow-[var(--shadow-lg)]">
-        <div className="w-32 h-32 flex-shrink-0 rounded-[var(--radius-md)] overflow-hidden">
-          <img
-            src={item.image}
-            alt={item.name}
-            className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500"
-            loading="lazy"
-          />
-        </div>
-        <div className="flex-1 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-sm text-[var(--accent)]">{item.restaurant}</span>
-              <span className="text-[var(--muted)]">•</span>
-              <span className="text-sm capitalize text-[var(--muted)]">{categoryLabels[item.category]}</span>
-            </div>
-            <h3 className="font-semibold text-lg text-[var(--fg)]">{item.name}</h3>
-            <p className="text-sm text-[var(--muted)] mt-1 line-clamp-2">{item.description}</p>
-          </div>
-          <div className="flex items-center justify-between mt-4">
-            <span className="text-xl font-bold text-[var(--accent)]">₹{item.price}</span>
-            {inCart > 0 ? (
-              <QuantityControls
-                quantity={inCart}
-                onUpdate={(q) => {
-                  if (q <= 0) removeItem(item.id)
-                  else updateQuantity(item.id, q)
-                }}
-              />
-            ) : (
-              <button
-                onClick={() => addItem(item)}
-                className="bg-[var(--accent)] text-[var(--bg)] px-5 py-2 rounded-full text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors"
-              >
-                Add to Cart
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="group relative h-full rounded-[var(--radius-lg)] overflow-hidden border-[var(--border)] transition-all hover:border-[var(--accent)] hover:shadow-[var(--shadow-lg)]">
-      {/* Food image */}
-      <div className="h-56 w-full overflow-hidden relative">
-        <img
-          src={item.image}
-          alt={item.name}
-          className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-700 ease-out"
-          loading="lazy"
-        />
-        <div className="absolute top-3 right-3 flex gap-2">
-          <span className="bg-black/70 backdrop-blur-sm text-[var(--fg)] px-2 py-1 rounded-full text-xs font-medium">
-            ₹{item.price}
-          </span>
-        </div>
-      </div>
-
-      {/* Food info */}
-      <div className="p-5">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-xs text-[var(--accent)] font-medium">{item.restaurant}</span>
-          <span className="text-[var(--muted)]">•</span>
-          <span className="text-xs capitalize text-[var(--muted)]">{categoryLabels[item.category]}</span>
-        </div>
-        <h3 className="font-semibold text-lg text-[var(--fg)] mb-1">{item.name}</h3>
-        <p className="text-sm text-[var(--muted)] line-clamp-2 mb-4">{item.description}</p>
-        <div className="flex items-center justify-between pt-3 border-t border-[var(--border)]">
-          <span className="text-lg font-bold text-[var(--accent)]">₹{item.price}</span>
-          {inCart > 0 ? (
-            <QuantityControls
-              quantity={inCart}
-              onUpdate={(q) => {
-                if (q <= 0) removeItem(item.id)
-                else updateQuantity(item.id, q)
-              }}
-            />
-          ) : (
+        {/* Results Meta */}
+        <div className="flex items-center justify-between mb-6 text-sm text-[var(--muted)]">
+          <p>
+            Showing <strong className="text-[var(--fg)]">{filteredItems.length}</strong> dish
+            {filteredItems.length !== 1 ? 'es' : ''}
+          </p>
+          {hasActiveFilters && (
             <button
-              onClick={() => addItem(item)}
-              className="bg-[var(--accent)] text-[var(--bg)] px-4 py-2 rounded-full text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors"
+              type="button"
+              onClick={resetFilters}
+              className="text-xs font-semibold text-[var(--accent-light)] hover:underline cursor-pointer"
             >
-              Add
+              Reset all filters
             </button>
           )}
         </div>
-      </div>
-    </div>
-  )
-}
 
-function QuantityControls({ quantity, onUpdate }) {
-  return (
-    <div className="flex items-center gap-2 bg-[var(--bg)] rounded-full px-3 py-1">
-      <button
-        onClick={() => onUpdate(quantity - 1)}
-        className="text-[var(--muted)] hover:text-[var(--fg)] p-1"
-        aria-label="Decrease quantity"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="5" y1="12" x2="19" y2="12" />
-        </svg>
-      </button>
-      <span className="font-medium text-[var(--fg)] w-6 text-center">{quantity}</span>
-      <button
-        onClick={() => onUpdate(quantity + 1)}
-        className="text-[var(--accent)] hover:text-[var(--accent-light)] p-1"
-        aria-label="Increase quantity"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <line x1="5" y1="12" x2="19" y2="12" />
-        </svg>
-      </button>
+        {/* Dishes Grid / List */}
+        {filteredItems.length > 0 ? (
+          <div
+            className={`grid gap-6 ${
+              viewMode === 'grid'
+                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                : 'grid-cols-1 lg:grid-cols-2'
+            }`}
+          >
+            {filteredItems.map((item) => (
+              <DishCard key={item.id} item={item} viewMode={viewMode} />
+            ))}
+          </div>
+        ) : (
+          <div className="py-16 px-6 text-center rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+            <h2 className="font-display font-bold text-xl text-[var(--fg)] mb-2">
+              No dishes match these filters
+            </h2>
+            <p className="text-sm text-[var(--muted)] mb-6">
+              Try clearing your search or broadening your dietary and price filters.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
