@@ -1,8 +1,8 @@
 /* FOOD GENIE Tailwind CSS */
 
-@import 'tailwindcss/preflight.css';
-@import 'tailwindcss/components.css';
-@import 'tailwindcss/utilities.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   html, body {
