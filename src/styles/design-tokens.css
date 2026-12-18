@@ -1,31 +1,38 @@
 /* FOOD GENIE Design System
- * Midnight Kitchen visual identity
- * Deep charcoal, burnt orange, warm cream, Space Grotesk + Inter
+ * Automatic Day & Night Atmosphere System + Midnight Kitchen Tokens
+ * Morning (05-09) | Day (09-17) | Sunset (17-19) | Night (19-05)
  */
 
-:root {
-  /* Colors */
-  --bg: #0c0b0a;            /* Deep charcoal background */
-  --bg-warm: #14110f;       /* Warm charcoal section band */
-  --bg-elevated: #1b1613;   /* Elevated control surface */
-  --fg: #f5efe6;            /* Warm cream foreground */
-  --muted: #b5a594;         /* Warm sand muted text (high contrast) */
-  --accent: #d96b27;        /* Burnt orange primary accent */
-  --accent-hover: #c2591a;  /* Burnt orange hover */
-  --accent-light: #ef8a4b;  /* Warm amber highlight */
-  --card: #171310;          /* Card background */
-  --card-hover: #201a15;    /* Card hover surface */
-  --border: #322922;        /* Charcoal hairline border */
-  --border-strong: #4a3c31; /* Stronger focus/hover border */
-  --success: #5ebd77;       /* Fresh veg / success state */
-  --warning: #eab044;       /* Rating / prep warning state */
-  --danger: #e25d4c;        /* Non-veg / error state */
+:root,
+html[data-time-theme='night'] {
+  --bg: #090b10;
+  --bg-warm: #111520;
+  --bg-elevated: #171c29;
+  --fg: #f5efe6;
+  --muted: #b4a99a;
+  --accent: #e07535;
+  --accent-hover: #c95f22;
+  --accent-light: #f39a62;
+  --accent-contrast: #090b10;
+  --card: #131722;
+  --card-hover: #1c2231;
+  --border: #2a3142;
+  --border-strong: #414b63;
+  --success: #5ebd77;
+  --warning: #eab044;
+  --danger: #e25d4c;
+  --glass-bg: rgba(14, 18, 28, 0.72);
+  --glass-highlight: rgba(255, 232, 204, 0.14);
+  --sky-glow: radial-gradient(circle at 75% 15%, rgba(224, 117, 53, 0.16), transparent 52%),
+    radial-gradient(circle at 20% 20%, rgba(102, 134, 214, 0.14), transparent 50%);
+  --book-paper: #191518;
+  --book-paper-alt: #211c1f;
+  --book-ink: #f5efe6;
+  --book-muted: #b5a594;
 
-  /* Typography */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Spacing Scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -35,21 +42,108 @@
   --space-8: 3rem;
   --space-10: 4rem;
 
-  /* Border Radius */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-xl: 22px;
   --radius-full: 9999px;
 
-  /* Shadow Tokens */
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.58);
 
-  /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-time-theme='morning'] {
+  --bg: #fbf6ec;
+  --bg-warm: #f4ead8;
+  --bg-elevated: #ede0c9;
+  --fg: #1d150e;
+  --muted: #625142;
+  --accent: #c9621e;
+  --accent-hover: #ad4f14;
+  --accent-light: #a74c12;
+  --accent-contrast: #fffaf3;
+  --card: #fffdf8;
+  --card-hover: #f9f2e4;
+  --border: #dfd1ba;
+  --border-strong: #c5b193;
+  --success: #246b3b;
+  --warning: #a16207;
+  --danger: #b91c1c;
+  --glass-bg: rgba(255, 251, 242, 0.78);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+  --sky-glow: radial-gradient(circle at 78% 12%, rgba(245, 166, 35, 0.24), transparent 52%),
+    radial-gradient(circle at 18% 24%, rgba(253, 224, 162, 0.35), transparent 50%);
+  --book-paper: #fcf7eb;
+  --book-paper-alt: #f4ebd8;
+  --book-ink: #1e1610;
+  --book-muted: #655343;
+  --shadow-sm: 0 2px 10px rgba(61, 41, 20, 0.08);
+  --shadow-md: 0 10px 28px rgba(61, 41, 20, 0.12);
+  --shadow-lg: 0 20px 44px rgba(61, 41, 20, 0.16);
+}
+
+html[data-time-theme='day'] {
+  --bg: #faf8f5;
+  --bg-warm: #f2ece3;
+  --bg-elevated: #e9e0d3;
+  --fg: #181310;
+  --muted: #5e5147;
+  --accent: #cc5a19;
+  --accent-hover: #ae4810;
+  --accent-light: #b84b10;
+  --accent-contrast: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f7f3ed;
+  --border: #ded5c8;
+  --border-strong: #c1b4a2;
+  --success: #1f6d3c;
+  --warning: #9a5d07;
+  --danger: #b91c1c;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --sky-glow: radial-gradient(circle at 50% 8%, rgba(255, 214, 153, 0.26), transparent 55%),
+    radial-gradient(circle at 85% 22%, rgba(217, 107, 39, 0.1), transparent 45%);
+  --book-paper: #fffdf9;
+  --book-paper-alt: #f5efe6;
+  --book-ink: #181310;
+  --book-muted: #5e5147;
+  --shadow-sm: 0 2px 10px rgba(24, 19, 16, 0.06);
+  --shadow-md: 0 10px 28px rgba(24, 19, 16, 0.1);
+  --shadow-lg: 0 20px 44px rgba(24, 19, 16, 0.14);
+}
+
+html[data-time-theme='sunset'] {
+  --bg: #160e12;
+  --bg-warm: #211419;
+  --bg-elevated: #2c1a20;
+  --fg: #fdf1e6;
+  --muted: #cfa89b;
+  --accent: #f07b3f;
+  --accent-hover: #dc6529;
+  --accent-light: #ff9f68;
+  --accent-contrast: #160e12;
+  --card: #22151a;
+  --card-hover: #2d1b22;
+  --border: #442b33;
+  --border-strong: #653e4a;
+  --success: #66c781;
+  --warning: #f5b947;
+  --danger: #f06e62;
+  --glass-bg: rgba(34, 21, 26, 0.74);
+  --glass-highlight: rgba(255, 179, 128, 0.18);
+  --sky-glow: radial-gradient(circle at 80% 14%, rgba(240, 123, 63, 0.28), transparent 52%),
+    radial-gradient(circle at 18% 22%, rgba(190, 72, 92, 0.22), transparent 50%);
+  --book-paper: #23161b;
+  --book-paper-alt: #2b1b21;
+  --book-ink: #fdf1e6;
+  --book-muted: #cfa89b;
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.6);
 }
 
 .font-display {

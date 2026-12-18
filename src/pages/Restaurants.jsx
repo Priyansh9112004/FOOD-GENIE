@@ -50,7 +50,7 @@ export default function Restaurants() {
   }, [restaurants, searchQuery, selectedFilter, cuisineFilter])
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -106,7 +106,7 @@ export default function Restaurants() {
                 onClick={() => setSelectedFilter(tab.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                   selectedFilter === tab.id
-                    ? 'bg-[var(--accent)] text-[#0c0b0a] font-semibold'
+                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold'
                     : 'bg-[var(--card)] text-[var(--muted)] border border-[var(--border)] hover:text-[var(--fg)]'
                 }`}
               >
@@ -157,7 +157,7 @@ export default function Restaurants() {
 
                     <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                       {restaurant.offerTag && (
-                        <span className="px-2.5 py-1 rounded-full bg-[var(--accent)] text-[#0c0b0a] text-[11px] font-bold uppercase tracking-wider">
+                        <span className="px-2.5 py-1 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] text-[11px] font-bold uppercase tracking-wider">
                           {restaurant.offerTag}
                         </span>
                       )}
@@ -237,7 +237,7 @@ export default function Restaurants() {
                 setSelectedFilter('all')
                 setCuisineFilter('all')
               }}
-              className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
             >
               Show All Kitchens
             </button>

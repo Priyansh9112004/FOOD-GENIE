@@ -21,14 +21,14 @@ export default function DishCard({ item, viewMode = 'grid', hideRestaurantLink =
   if (viewMode === 'list') {
     return (
       <article className="group flex flex-col sm:flex-row gap-4 sm:gap-5 p-4 bg-[var(--card)] rounded-[var(--radius-lg)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors">
-        <div className="w-full sm:w-36 aspect-[4/3] flex-shrink-0 rounded-[var(--radius-md)] overflow-hidden relative">
+        <div className="w-full sm:w-36 h-44 sm:h-32 flex-shrink-0 rounded-[var(--radius-md)] overflow-hidden relative">
           <FoodImage
             src={item.image}
             alt={item.name}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
           {item.isBestseller && (
-            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[var(--accent)] text-[#0c0b0a]">
+            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[var(--accent)] text-[var(--accent-contrast)]">
               Bestseller
             </span>
           )}
@@ -92,19 +92,19 @@ export default function DishCard({ item, viewMode = 'grid', hideRestaurantLink =
   }
 
   return (
-    <article className="group flex flex-col h-full bg-[var(--card)] rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors">
-      <div className="aspect-[4/3] w-full overflow-hidden relative bg-[var(--bg-elevated)]">
+    <article className="group flex flex-col h-full bg-[var(--card)] rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors shadow-[var(--shadow-sm)]">
+      <div className="h-48 w-full overflow-hidden relative bg-[var(--bg-elevated)]">
         <FoodImage
           src={item.image}
           alt={item.name}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15 pointer-events-none" />
 
         <div className="absolute top-3 left-3 flex items-center gap-2">
           <VegBadge isVeg={item.isVeg} />
           {item.isBestseller && (
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[var(--accent)] text-[#0c0b0a]">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[var(--accent)] text-[var(--accent-contrast)]">
               Bestseller
             </span>
           )}
@@ -205,7 +205,7 @@ function CartControl({ item, quantity, isAvailable, onAdd, onStep }) {
         <button
           type="button"
           onClick={() => onStep(quantity + 1)}
-          className="w-7 h-7 rounded-full flex items-center justify-center bg-[var(--accent)] text-[#0c0b0a] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+          className="w-7 h-7 rounded-full flex items-center justify-center bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
           aria-label={`Increase ${item.name} quantity`}
         >
           <Plus size={14} aria-hidden="true" />
@@ -218,7 +218,7 @@ function CartControl({ item, quantity, isAvailable, onAdd, onStep }) {
     <button
       type="button"
       onClick={onAdd}
-      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent)] text-[#0c0b0a] text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
     >
       <Plus size={15} aria-hidden="true" />
       <span>Add</span>

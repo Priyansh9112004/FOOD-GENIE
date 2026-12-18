@@ -80,7 +80,7 @@ export default function CartDrawer() {
                   setIsOpen(false)
                   navigate('/menu')
                 }}
-                className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
                 Explore Menu
               </button>
@@ -178,7 +178,7 @@ export default function CartDrawer() {
                   setIsOpen(false)
                   navigate('/checkout')
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight size={16} aria-hidden="true" />

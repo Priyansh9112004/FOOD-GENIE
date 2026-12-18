@@ -54,7 +54,7 @@ export default function RestaurantDetail() {
         </p>
         <Link
           to="/restaurants"
-          className="px-6 py-3 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm"
+          className="px-6 py-3 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm"
         >
           Back to Restaurants
         </Link>
@@ -63,7 +63,7 @@ export default function RestaurantDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pb-16">
+    <div className="min-h-screen pb-16">
       {/* Restaurant Hero Banner */}
       <section className="relative border-b border-[var(--border)] bg-[var(--bg-warm)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -85,7 +85,7 @@ export default function RestaurantDetail() {
                   className="w-full h-full object-cover"
                 />
                 {restaurant.offerTag && (
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[var(--accent)] text-[#0c0b0a] text-xs font-bold uppercase tracking-wider">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] text-xs font-bold uppercase tracking-wider">
                     {restaurant.offerTag}
                   </span>
                 )}
@@ -181,7 +181,7 @@ export default function RestaurantDetail() {
                   onClick={() => setDietFilter(opt.id)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     dietFilter === opt.id
-                      ? 'bg-[var(--accent)] text-[#0c0b0a]'
+                      ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
                       : 'text-[var(--muted)] hover:text-[var(--fg)]'
                   }`}
                 >
@@ -202,7 +202,7 @@ export default function RestaurantDetail() {
                 onClick={() => setCategoryFilter(cat.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                   categoryFilter === cat.id
-                    ? 'bg-[var(--accent)] text-[#0c0b0a] border-[var(--accent)] font-semibold'
+                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)] font-semibold'
                     : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]'
                 }`}
               >
@@ -230,7 +230,7 @@ export default function RestaurantDetail() {
                 setDietFilter('all')
                 setCategoryFilter('all')
               }}
-              className="px-5 py-2 rounded-full bg-[var(--accent)] text-[#0c0b0a] text-sm font-semibold cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] text-sm font-semibold cursor-pointer"
             >
               Show Full Menu
             </button>

@@ -53,11 +53,11 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-[84vh] bg-[var(--bg)] flex items-center justify-center px-4 py-12">
+    <div className="min-h-[84vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-[var(--shadow-md)] space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-[var(--accent)] flex items-center justify-center mx-auto mb-3">
-            <Flame size={24} className="text-[#0c0b0a]" aria-hidden="true" />
+            <Flame size={24} className="text-[var(--accent-contrast)]" aria-hidden="true" />
           </div>
           <h1 className="font-display font-bold text-3xl text-[var(--fg)]">
             Create Account
@@ -204,7 +204,7 @@ export default function Register() {
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
           >
             <span>Create Demo Account</span>
             <ArrowRight size={16} aria-hidden="true" />

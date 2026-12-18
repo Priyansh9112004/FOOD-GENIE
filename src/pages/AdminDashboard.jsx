@@ -235,7 +235,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Top Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -289,7 +289,7 @@ export default function AdminDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[var(--accent)] text-[#0c0b0a] font-semibold'
+                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold'
                     : 'bg-[var(--card)] text-[var(--muted)] border border-[var(--border)] hover:text-[var(--fg)]'
                 }`}
               >
@@ -417,7 +417,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={openNewDishForm}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
                 <Plus size={16} aria-hidden="true" />
                 <span>Add Food Item</span>
@@ -582,7 +582,7 @@ export default function AdminDashboard() {
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] cursor-pointer"
+                    className="px-6 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] cursor-pointer"
                   >
                     {editingDishId ? 'Save Changes' : 'Create Dish'}
                   </button>
@@ -662,7 +662,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={openNewRestaurantForm}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
                 <Plus size={16} aria-hidden="true" />
                 <span>Add Restaurant</span>
@@ -815,7 +815,7 @@ export default function AdminDashboard() {
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] cursor-pointer"
+                    className="px-6 py-2 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] cursor-pointer"
                   >
                     {editingRestaurantId ? 'Save Changes' : 'Create Restaurant'}
                   </button>
@@ -896,7 +896,7 @@ export default function AdminDashboard() {
                     onClick={() => setOrderStatusFilter(status)}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                       orderStatusFilter === status
-                        ? 'bg-[var(--accent)] text-[#0c0b0a] border-[var(--accent)] font-semibold'
+                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)] font-semibold'
                         : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]'
                     }`}
                   >

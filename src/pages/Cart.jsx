@@ -32,7 +32,7 @@ export default function Cart() {
     .slice(0, 3)
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
@@ -73,7 +73,7 @@ export default function Cart() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/menu"
-                className="px-7 py-3 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors"
+                className="px-7 py-3 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors"
               >
                 Explore Menu
               </Link>
@@ -129,7 +129,7 @@ export default function Cart() {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-[#0c0b0a] hover:bg-[var(--accent-hover)] cursor-pointer"
+                        className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
                         aria-label={`Increase ${item.name} quantity`}
                       >
                         <Plus size={14} aria-hidden="true" />
@@ -226,7 +226,7 @@ export default function Cart() {
               <button
                 type="button"
                 onClick={() => navigate('/checkout')}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-base hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-base hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight size={18} aria-hidden="true" />

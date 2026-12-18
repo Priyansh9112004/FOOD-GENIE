@@ -84,7 +84,7 @@ export default function Checkout() {
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-[75vh] bg-[var(--bg)] flex items-center justify-center px-4">
+      <div className="min-h-[75vh] flex items-center justify-center px-4">
         <div className="max-w-md w-full p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center space-y-5">
           <div className="w-16 h-16 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center mx-auto">
             <ShoppingBag size={28} className="text-[var(--accent)]" aria-hidden="true" />
@@ -98,7 +98,7 @@ export default function Checkout() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               to="/menu"
-              className="px-6 py-3 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors"
+              className="px-6 py-3 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors"
             >
               Explore Menu
             </Link>
@@ -115,7 +115,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <Link
           to="/cart"
@@ -336,7 +336,7 @@ export default function Checkout() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold text-[var(--fg)]">Cash on Delivery</h3>
-                    <span className="px-2 py-0.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] text-[10px] font-bold uppercase tracking-wider">
                       Selected
                     </span>
                   </div>
@@ -415,7 +415,7 @@ export default function Checkout() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-base hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-60 cursor-pointer"
+              className="w-full py-3.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-base hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-60 cursor-pointer"
             >
               {submitting ? 'Placing Order...' : `Place Order • ₹${total.toFixed(0)}`}
             </button>

@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="space-y-4">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center">
-                <Flame size={20} className="text-[#0c0b0a]" aria-hidden="true" />
+                <Flame size={20} className="text-[var(--accent-contrast)]" aria-hidden="true" />
               </div>
               <span className="font-display font-bold text-xl tracking-tight">FOOD GENIE</span>
             </Link>
@@ -37,6 +37,11 @@ export default function Footer() {
               <li>
                 <Link to="/menu" className="hover:text-[var(--accent-light)] transition-colors">
                   Explore Menu
+                </Link>
+              </li>
+              <li>
+                <Link to="/menu?view=book" className="hover:text-[var(--accent-light)] transition-colors">
+                  Menu Book
                 </Link>
               </li>
               <li>

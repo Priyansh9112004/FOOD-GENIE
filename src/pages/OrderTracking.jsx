@@ -49,7 +49,7 @@ export default function OrderTracking() {
     : 0
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header + Order Search */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -86,7 +86,7 @@ export default function OrderTracking() {
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
             >
               Track
             </button>
@@ -134,7 +134,7 @@ export default function OrderTracking() {
             </p>
             <Link
               to="/menu"
-              className="px-6 py-3 rounded-full bg-[var(--accent)] text-[#0c0b0a] font-semibold text-sm"
+              className="px-6 py-3 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold text-sm"
             >
               Explore Menu
             </Link>

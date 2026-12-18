@@ -13,6 +13,43 @@ export const STORAGE_KEYS = {
   CART: 'food-genie-cart',
   USERS: 'food-genie-users',
   SESSION: 'food-genie-session',
+  THEME_MODE: 'food-genie-theme-mode',
+}
+
+function readDishesStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.DISHES)
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEYS.DISHES, JSON.stringify(initialFoodItems))
+      return initialFoodItems
+    }
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return initialFoodItems
+
+    // Hydrate newly added seed items (like 19-21) & ingredients onto stored dishes non-destructively
+    const seedById = new Map(initialFoodItems.map((d) => [d.id, d]))
+    let changed = false
+    const merged = parsed.map((item) => {
+      const seed = seedById.get(item.id)
+      if (seed && !item.ingredients) {
+        changed = true
+        return { ...item, ingredients: seed.ingredients }
+      }
+      return item
+    })
+    for (const seed of initialFoodItems) {
+      if (seed.id >= 19 && !merged.some((d) => d.id === seed.id)) {
+        merged.push(seed)
+        changed = true
+      }
+    }
+    if (changed) {
+      localStorage.setItem(STORAGE_KEYS.DISHES, JSON.stringify(merged))
+    }
+    return merged
+  } catch {
+    return initialFoodItems
+  }
 }
 
 function readStorage(key, fallback) {
@@ -55,26 +92,33 @@ async function localAdapter(config) {
       : config.data || {}
 
   if (url === '/dishes' && method === 'GET') {
-    return makeResponse(config, readStorage(STORAGE_KEYS.DISHES, initialFoodItems))
+    return makeResponse(config, readDishesStorage())
   }
   if (url === '/dishes' && method === 'POST') {
-    const dishes = readStorage(STORAGE_KEYS.DISHES, initialFoodItems)
+    const dishes = readDishesStorage()
     const nextId = dishes.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1
-    const created = { available: true, rating: 4.7, prepTime: '20 min', ...payload, id: nextId }
+    const created = {
+      available: true,
+      rating: 4.7,
+      prepTime: '20 min',
+      ingredients: ['Chef Signature Spice Blend', 'Fresh Local Produce'],
+      ...payload,
+      id: nextId,
+    }
     const updated = [created, ...dishes]
     writeStorage(STORAGE_KEYS.DISHES, updated)
     return makeResponse(config, created, 201)
   }
   if (url.startsWith('/dishes/') && method === 'PUT') {
     const id = Number(url.replace('/dishes/', ''))
-    const dishes = readStorage(STORAGE_KEYS.DISHES, initialFoodItems)
+    const dishes = readDishesStorage()
     const updated = dishes.map((item) => (item.id === id ? { ...item, ...payload, id } : item))
     writeStorage(STORAGE_KEYS.DISHES, updated)
     return makeResponse(config, updated.find((item) => item.id === id))
   }
   if (url.startsWith('/dishes/') && method === 'DELETE') {
     const id = Number(url.replace('/dishes/', ''))
-    const dishes = readStorage(STORAGE_KEYS.DISHES, initialFoodItems)
+    const dishes = readDishesStorage()
     const updated = dishes.filter((item) => item.id !== id)
     writeStorage(STORAGE_KEYS.DISHES, updated)
     return makeResponse(config, { deleted: true, id })
